@@ -10,9 +10,11 @@ const config = {
   PORT: process.env.PORT! as string,
   ADMIN_JWT_SECRET: process.env.ADMIN_JWT_SECRET! as string,
   ACCESS_TOKEN_EXPIRY: process.env.ACCESS_TOKEN_EXPIRY! as string,
-  CLOUDINARY_CLOUD_NAME: process.env.CLOUDINARY_CLOUD_NAME! as string,
-  CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY! as string,
-  CLOUDINARY_API_SECRET: process.env.CLOUDINARY_API_SECRET! as string,
+  R2_ACCOUNT_ID: process.env.R2_ACCOUNT_ID! as string,
+  R2_ACCESS_KEY_ID: process.env.R2_ACCESS_KEY_ID! as string,
+  R2_SECRET_ACCESS_KEY: process.env.R2_SECRET_ACCESS_KEY! as string,
+  R2_BUCKET_NAME: process.env.R2_BUCKET_NAME! as string,
+  R2_PUBLIC_URL: process.env.R2_PUBLIC_URL! as string,
 
 
   SERVER_NAME: `${process.env.SERVER_NAME}-${process.env.NODE_ENV}`! as string,

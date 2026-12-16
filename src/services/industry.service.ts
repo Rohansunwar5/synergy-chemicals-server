@@ -2,7 +2,7 @@ import { BadRequestError } from "../errors/bad-request.error";
 import { InternalServerError } from "../errors/internal-server.error";
 import { NotFoundError } from "../errors/not-found.error";
 import { IndustryRepository } from "../repository/industry.repository";
-import { uploadToCloudinary } from "../utils/cloudinary.util";
+import { uploadToR2 } from "../utils/r2.util";
 
 interface CreateIndustryParamsFromController {
   name: string;
@@ -45,7 +45,7 @@ class IndustryService {
       throw new BadRequestError("Image file is required");
     }
 
-    const uploadResult = await uploadToCloudinary(image);
+    const uploadResult = await uploadToR2(image);
     const imageData = { url: uploadResult, publicId: undefined };
 
     const creationParams: CreateIndustryParamsForRepo = {
@@ -69,7 +69,7 @@ class IndustryService {
     let imageData = existing.image;
 
     if (image) {
-      const uploadResult = await uploadToCloudinary(image);
+      const uploadResult = await uploadToR2(image);
       imageData = { url: uploadResult, publicId: undefined };
     }
 

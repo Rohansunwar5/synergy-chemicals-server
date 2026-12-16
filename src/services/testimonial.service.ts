@@ -2,7 +2,7 @@ import { BadRequestError } from "../errors/bad-request.error";
 import { InternalServerError } from "../errors/internal-server.error";
 import { NotFoundError } from "../errors/not-found.error";
 import { TestimonialRepository } from "../repository/testimonial.repository";
-import { uploadToCloudinary } from "../utils/cloudinary.util";
+import { uploadToR2 } from "../utils/r2.util";
 
 
 interface CreateTestimonialParams  {
@@ -25,7 +25,7 @@ class TestimonialService {
     constructor(private readonly _testimonialRepository: TestimonialRepository) {}
 
     private async handleImageUpload(file: Express.Multer.File): Promise <{url: string; publicId: string}> {
-        const uploadResult = await uploadToCloudinary(file);
+        const uploadResult = await uploadToR2(file);
 
         const urlParts = uploadResult.split('/');
         const fileWithExtension = urlParts[urlParts.length - 1];

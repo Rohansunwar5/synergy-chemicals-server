@@ -2,7 +2,7 @@ import { BadRequestError } from "../errors/bad-request.error";
 import { InternalServerError } from "../errors/internal-server.error";
 import { NotFoundError } from "../errors/not-found.error";
 import { PersonRepository } from "../repository/person.repository";
-import { uploadToCloudinary } from "../utils/cloudinary.util";
+import { uploadToR2 } from "../utils/r2.util";
 
 interface CreatePersonParams {
   name: string;
@@ -23,7 +23,7 @@ class PersonService {
   constructor(private readonly _personRepository: PersonRepository) {}
 
   private async handleImageUpload(file: Express.Multer.File): Promise<{ url: string }> {
-    const uploadResult = await uploadToCloudinary(file);
+    const uploadResult = await uploadToR2(file);
     return { url: uploadResult };
   }
 

@@ -48,7 +48,7 @@ class AdminAuthService {
             _id: userId.toString(),
         },
         config.ADMIN_JWT_SECRET,
-        { expiresIn: '24h' }
+        { expiresIn: (config.ACCESS_TOKEN_EXPIRY || '24h') as jwt.SignOptions['expiresIn'] }
         );
 
         const key = await encryptionKey(config.ADMIN_JWT_CACHE_ENCRYPTION_KEY);

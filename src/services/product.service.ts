@@ -2,7 +2,7 @@ import { BadRequestError } from "../errors/bad-request.error";
 import { InternalServerError } from "../errors/internal-server.error";
 import { NotFoundError } from "../errors/not-found.error";
 import { ProductRepository } from "../repository/product.repository";
-import { uploadToCloudinary } from "../utils/cloudinary.util";
+import { uploadToR2 } from "../utils/r2.util";
 
 interface CreateBaseProductParamsFromController {
   productCode: string;
@@ -64,7 +64,7 @@ class BaseProductService {
     let mainImageData;
     if (mainImage) {
       // Only upload if provided
-      const uploadResult = await uploadToCloudinary(mainImage);
+      const uploadResult = await uploadToR2(mainImage);
       mainImageData = { url: uploadResult, publicId: undefined };
     }
 
@@ -94,7 +94,7 @@ class BaseProductService {
 
     if (mainImage) {
       // Upload new image if provided
-      const uploadResult = await uploadToCloudinary(mainImage);
+      const uploadResult = await uploadToR2(mainImage);
       mainImageData = { url: uploadResult, publicId: undefined };
     }
 
