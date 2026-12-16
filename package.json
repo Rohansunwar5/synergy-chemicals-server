@@ -19,6 +19,7 @@
     "axios": "^1.7.9",
     "bcrypt": "^6.0.0",
     "body-parser": "^1.20.3",
+    "buffer-equal-constant-time": "file:./shims/buffer-equal-constant-time",
     "cors": "^2.8.5",
     "crypto": "^1.0.1",
     "dotenv": "^16.4.7",
@@ -64,6 +65,6 @@
     "typescript": "^5.9.2"
   },
   "overrides": {
-    "buffer-equal-constant-time": "file:./shims/buffer-equal-constant-time"
+    "buffer-equal-constant-time": "$buffer-equal-constant-time"
   }
 }
