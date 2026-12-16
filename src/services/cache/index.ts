@@ -3,7 +3,9 @@ import config from "../../config";
 import logger from "../../utils/logger";
 
 const redisClient = redis.createClient({
-  url: `redis://:${config.REDIS_HOST}:${config.REDIS_PORT}`,
+  url: `redis://${config.REDIS_HOST}:${config.REDIS_PORT}`,
+  username: config.REDIS_USERNAME,
+  password: config.REDIS_PASSWORD,
   disableOfflineQueue: true,
 });
 

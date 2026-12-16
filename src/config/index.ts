@@ -7,6 +7,8 @@ const config = {
   NODE_ENV: process.env.NODE_ENV! as string,
   REDIS_HOST: process.env.REDIS_HOST! as string,
   REDIS_PORT: process.env.REDIS_PORT! as string,
+  REDIS_USERNAME: process.env.REDIS_USERNAME || undefined,
+  REDIS_PASSWORD: process.env.REDIS_PASSWORD || undefined,
   PORT: process.env.PORT! as string,
   ADMIN_JWT_SECRET: process.env.ADMIN_JWT_SECRET! as string,
   ACCESS_TOKEN_EXPIRY: process.env.ACCESS_TOKEN_EXPIRY! as string,
